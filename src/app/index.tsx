@@ -12,6 +12,7 @@ export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [message, setMessage] = useState(''); // কাস্টম মেসেজ দেখানোর জন্য স্টেট
 
   // 🔔 সর্বজনীন এলার্ট হ্যান্ডলার (Web & Mobile Compatible)
   const showAlert = (title, message) => {
@@ -25,7 +26,7 @@ export default function LoginScreen() {
   // 🔑 লগইন হ্যান্ডলার ফাংশন
   const handleLogin = async () => {
     if (!email.trim() || !password) {
-      showAlert('ভুল ইনপুট', 'দয়া করে ইমেইল এবং পাসওয়ার্ড দুটিই পূরণ করুন।');
+      showAlert('ভুল ইনপুট', 'দয়া করে ইমেইল এবং পাসওয়ার্ড দুটিই পূরণ করুন।');
       return;
     }
 
@@ -44,19 +45,26 @@ export default function LoginScreen() {
       const data = await response.json();
 
       if (response.ok) {
-        showAlert('সফল হয়েছে', 'লগইন সফল হয়েছে!');
-        router.replace('/profile'); 
+        // 🟢 পপ-আপ ছাড়া বাটনের উপরে মেসেজ দেখানো
+        setMessage('লগইন সফল হয়েছে!'); 
+
+        // ⏱️ ১.৫ সেকেন্ড পর কোনো ক্লিক ছাড়াই প্রফাইলে নিয়ে যাবে
+        setTimeout(() => {
+          setMessage('');
+          router.replace('/profile'); 
+        }, 1500);
+
       } else {
-        showAlert('লগইন ব্যর্থ', data.message || 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।');
+        showAlert('লগইন ব্যর্থ', data.message || 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।');
       }
     } catch (error) {
       console.error(error);
-      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
+      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
     } finally {
       setIsLoading(false);
     }
   };
-
+  
   return (
     <View style={styles.mainWrapper}>
       {/* হেডার অংশ */}
@@ -97,6 +105,11 @@ export default function LoginScreen() {
             placeholderTextColor="#8d949e"
             editable={!isLoading}
           />
+
+          {/* 🟢 সফল মেসেজটি দেখানোর জন্য UI */}
+          {message ? (
+            <Text style={styles.successMessageText}>{message}</Text>
+          ) : null}
           
           <TouchableOpacity 
             style={[styles.loginButton, isLoading && styles.disabledButton]} 
@@ -160,7 +173,8 @@ const styles = StyleSheet.create({
   Fri: { justifyContent: 'center', alignContent: 'flex-start', alignSelf: 'center', marginBottom: 20 },
   subtitle: { fontSize: 12, marginBottom: 2, textAlign: 'left', alignSelf: 'flex-start', color: '#444' },
   input: { borderWidth: 1, padding: 15, marginBottom: 15, borderRadius: 8, borderColor: '#ccc', width: '100%', color: '#1c1e21' },
-  loginButton: { backgroundColor: '#1877f0', paddingVertical: 12, borderRadius: 35, width: '100%', marginTop: 10 },
+  successMessageText: { color: '#2e7d32', fontSize: 15, fontWeight: 'bold', textAlign: 'center', width: '100%', marginBottom: 10 },
+  loginButton: { backgroundColor: '#1877f0', paddingVertical: 12, borderRadius: 35, width: '100%', marginTop: 5 },
   disabledButton: { backgroundColor: '#80b3f7' },
   buttonText: { color: 'white', textAlign: 'center', fontWeight: 'bold', fontSize: 20 },
   forgotContainer: { alignSelf: 'center' },
