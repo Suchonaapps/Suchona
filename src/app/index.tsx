@@ -73,7 +73,7 @@ export default function LoginScreen() {
           <Text style={styles.langText}>Lang</Text>
         </TouchableOpacity>
         <View style={styles.logoCircle}>
-          <Text style={styles.logoText}>Fr</Text>
+          <Text style={styles.logoText}>Su</Text>
         </View>
       </View>
 

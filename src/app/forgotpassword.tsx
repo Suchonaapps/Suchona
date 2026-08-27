@@ -7,10 +7,10 @@ import { Ionicons } from '@expo/vector-icons';
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://suchona.onrender.com';
 
 export default function ForgotPasswordScreen() {
-  const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
+  const [isMounted, setIsMounted] = useState(false);
 
-  // 🔄 স্টেপ কন্ট্রোল (Step 1 = ইমেইল দেওয়া, Step 2 = ওটিপি ও নতুন পাসওয়ার্ড)
+  // 🔄 স্টেপ কন্ট্রোল (Step 1 = ইমেইল দেওয়া, Step 2 = ওটিপি ও নতুন পাসওয়ার্ড)
   const [step, setStep] = useState(1);
   
   // 📝 ইনপুট স্টেটসমূহ
@@ -27,7 +27,20 @@ export default function ForgotPasswordScreen() {
   const [timeLeft, setTimeLeft] = useState(300);
   const [isLoading, setIsLoading] = useState(false);
 
-  // 🔔 সর্বজনীন এলার্ট হ্যান্ডলার (Web & Mobile Compatible)
+  // 🔔 অটো-ডিসমিসাল টোস্ট মেসেজ স্টেট
+  const [toast, setToast] = useState({ visible: false, message: '', type: 'success' });
+
+  // ⏱️ ২ সেকেন্ড পপ-আপ দেখিয়ে অটো-নেভিগেট করার ফাংশন (No OK Button Needed)
+  const showAutoToast = (message, callback, duration = 2000) => {
+    setToast({ visible: true, message, type: 'success' });
+
+    setTimeout(() => {
+      setToast({ visible: false, message: '', type: 'success' });
+      if (callback) callback(); // ২ সেকেন্ড পর পরের পেজে বা স্টেপে নিয়ে যাবে
+    }, duration);
+  };
+
+  // 🔔 সাধারণ এলার্ট হ্যান্ডলার (ইনপুট ভ্যালিডেশন এররের জন্য)
   const showAlert = (title, message) => {
     if (Platform.OS === 'web') {
       alert(`${title ? title + ': ' : ''}${message}`);
@@ -61,13 +74,13 @@ export default function ForgotPasswordScreen() {
   // 📨 ধাপ ১: ওটিপি কোড পাঠানোর ফাংশন
   const handleSendResetCode = async () => {
     if (!email.trim()) {
-      showAlert('ভুল ইনপুট', 'দয়া করে আপনার ইমেইল আইডিটি লিখুন।');
+      showAlert('ভুল ইনপুট', 'দয়া করে আপনার ইমেইল আইডিটি লিখুন।');
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-      showAlert('ভুল ইনপুট', 'দয়া করে একটি সঠিক ইমেইল আইডি লিখুন।');
+      showAlert('ভুল ইনপুট', 'দয়া করে একটি সঠিক ইমেইল আইডি লিখুন।');
       return;
     }
 
@@ -83,47 +96,49 @@ export default function ForgotPasswordScreen() {
       const data = await response.json();
 
       if (response.ok) {
-        showAlert('সফল হয়েছে', 'পাসওয়ার্ড রিসেট কোডটি আপনার ইমেইলে পাঠানো হয়েছে।');
-        setStep(2);
-        setTimeLeft(300);
+        // 🟢 ২ সেকেন্ড অটো-পপআপ দেখিয়ে Step 2 তে নিয়ে যাবে
+        showAutoToast('পাসওয়ার্ড রিসেট কোডটি আপনার ইমেইলে পাঠানো হয়েছে।', () => {
+          setStep(2);
+          setTimeLeft(300);
+        });
       } else {
-        showAlert('এরর', data.message || 'অ্যাকাউন্টটি খুঁজে পাওয়া যায়নি।');
+        showAlert('এরর', data.message || 'অ্যাকাউন্টটি খুঁজে পাওয়া যায়নি।');
       }
     } catch (error) {
       console.error(error);
-      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
+      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
     } finally {
       setIsLoading(false);
     }
   };
 
-  // 🔐 ধাপ ২: পাসওয়ার্ড রিসেট কনফার্ম করার ফাংশন
+  // 🔐 ধাপ ২: পাসওয়ার্ড রিসেট কনফার্ম করার ফাংশন
   const handleResetPassword = async () => {
     if (timeLeft === 0) {
-      showAlert('সময় শেষ', 'ওটিপি কোডের মেয়াদ শেষ! আবার কোড রিকোয়েস্ট করুন।');
+      showAlert('সময় শেষ', 'ওটিপি কোডের মেয়াদ শেষ! আবার কোড রিকোয়েস্ট করুন।');
       return;
     }
     if (!otp || otp.length < 6) {
-      showAlert('ভুল কোড', 'দয়া করে ৬ ডিজিটের ওটিপি কোডটি লিখুন।');
+      showAlert('ভুল কোড', 'দয়া করে ৬ ডিজিটের ওটিপি কোডটি লিখুন।');
       return;
     }
     if (newPassword.length < 8) {
-      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডটি অবশ্যই সর্বনিম্ন ৮ অক্ষরের হতে হবে।');
+      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডটি অবশ্যই সর্বনিম্ন ৮ অক্ষরের হতে হবে।');
       return;
     }
     if (!/\d/.test(newPassword)) {
-      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডে অবশ্যই সংখ্যা থাকতে হবে!');
+      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডে অবশ্যই সংখ্যা থাকতে হবে!');
       return;
     }
     if (newPassword !== confirmPassword) {
-      showAlert('পাসওয়ার্ড অমিল', 'দুটি পাসওয়ার্ড একে অপরের সাথে মিলছে না!');
+      showAlert('পাসওয়ার্ড অমিল', 'দুটি পাসওয়ার্ড একে অপরের সাথে মিলছে না!');
       return;
     }
 
     try {
       setIsLoading(true);
 
-      const response = await fetch(`https://suchona.onrender.com/api/reset-password`, {
+      const response = await fetch(`${API_BASE_URL}/api/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -136,14 +151,16 @@ export default function ForgotPasswordScreen() {
       const data = await response.json();
 
       if (response.ok) {
-        showAlert('সফল হয়েছে', 'আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।');
-        router.replace('/');
+        // 🟢 ২ সেকেন্ড অটো-পপআপ দেখিয়ে লগইন পেজে অটো-রিডাইরেক্ট করবে
+        showAutoToast('আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে। নতুন পাসওয়ার্ড দিয়ে লগইন করুন।', () => {
+          router.replace('/');
+        });
       } else {
-        showAlert('এরর', data.message || 'ভেরিফিকেশন ব্যর্থ হয়েছে।');
+        showAlert('এরর', data.message || 'ভেরিফিকেশন ব্যর্থ হয়েছে।');
       }
     } catch (error) {
       console.error(error);
-      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
+      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
     } finally {
       setIsLoading(false);
     }
@@ -155,6 +172,13 @@ export default function ForgotPasswordScreen() {
 
   return (
     <View style={styles.container}>
+      {/* 🟢 ভাসমান অটো-ক্লোজিং টোস্ট মেসেজ UI */}
+      {toast.visible && (
+        <View style={styles.toastContainer}>
+          <Text style={styles.toastText}>{toast.message}</Text>
+        </View>
+      )}
+
       <View style={styles.formWrapper}>
         
         {/* ----------------- STEP 1: ইমেইল খোঁজার স্ক্রিন ----------------- */}
@@ -162,7 +186,7 @@ export default function ForgotPasswordScreen() {
           <View>
             <Text style={styles.title}>Find Your Account</Text>
             <Text style={styles.subtitle}>
-              আপনার অ্যাকাউন্টের ইমেইল অ্যাড্রেসটি লিখুন। আমরা ওই ইমেইলে একটি পাসওয়ার্ড রিসেট ওটিপি কোড পাঠাবো।
+              আপনার অ্যাকাউন্টের ইমেইল অ্যাড্রেসটি লিখুন। আমরা ওই ইমেইলে একটি পাসওয়ার্ড রিসেট ওটিপি কোড পাঠাবো।
             </Text>
 
             <TextInput
@@ -185,12 +209,12 @@ export default function ForgotPasswordScreen() {
           </View>
         )}
 
-        {/* ----------------- STEP 2: ওটিপি ও নতুন পাসওয়ার্ড দেওয়ার স্ক্রিন ----------------- */}
+        {/* ----------------- STEP 2: ওটিপি ও নতুন পাসওয়ার্ড দেওয়ার স্ক্রিন ----------------- */}
         {step === 2 && (
           <View>
             <Text style={styles.title}>Reset Your Password</Text>
             <Text style={styles.subtitle}>
-              {email} ইমেইলে পাঠানো ৬ ডিজিটের কোডটি এবং আপনার নতুন পাসওয়ার্ডটি নিচে সেট করুন।
+              {email} ইমেইলে পাঠানো ৬ ডিজিটের কোডটি এবং আপনার নতুন পাসওয়ার্ডটি নিচে সেট করুন।
             </Text>
 
             <TextInput
@@ -204,7 +228,7 @@ export default function ForgotPasswordScreen() {
               editable={timeLeft > 0 && !isLoading}
             />
 
-            {/* 👁️ নতুন পাসওয়ার্ড ইনপুট বক্স */}
+            {/* 👁️ নতুন পাসওয়ার্ড ইনপুট বক্স */}
             <View style={styles.passwordInputContainer}>
               <TextInput
                 style={styles.passwordInput}
@@ -227,7 +251,7 @@ export default function ForgotPasswordScreen() {
               </TouchableOpacity>
             </View>
 
-            {/* 👁️ কনফার্ম পাসওয়ার্ড ইনপুট বক্স */}
+            {/* 👁️ কনফার্ম পাসওয়ার্ড ইনপুট বক্স */}
             <View style={styles.passwordInputContainer}>
               <TextInput
                 style={styles.passwordInput}
@@ -331,5 +355,25 @@ const styles = StyleSheet.create({
   resendButtonText: { color: '#1877f2', fontSize: 14, fontWeight: 'bold' },
 
   cancelLink: { marginTop: 20, alignSelf: 'center' },
-  cancelLinkText: { color: '#606770', fontSize: 14, fontWeight: '500' }
+  cancelLinkText: { color: '#606770', fontSize: 14, fontWeight: '500' },
+
+  // 🟢 কাস্টম ভাসমান পপ-আপের স্টাইল
+  toastContainer: {
+    position: 'absolute',
+    top: 40,
+    backgroundColor: '#28a745',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    zIndex: 9999,
+    elevation: 5,
+    maxWidth: '90%',
+    alignSelf: 'center'
+  },
+  toastText: {
+    color: '#fff',
+    fontSize: 14,
+    textAlign: 'center',
+    fontWeight: '600'
+  }
 });

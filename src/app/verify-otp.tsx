@@ -10,14 +10,28 @@ export default function VerifyOtpScreen() {
   const params = useLocalSearchParams();
   const { firstName, surname, emailOrMobile, password } = params;
 
-  const [otp, setOtp] = useState('');
+  // 🟢 ১. ডিফল্ট ওটিপি টেস্ট কোড হিসেবে '123456' বসানো হয়েছে
+  const [otp, setOtp] = useState('123456');
   
   // ⏳ ৫ মিনিট = ৩০০ সেকেন্ডের টাইমার স্টেট
   const [timeLeft, setTimeLeft] = useState(300); 
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
 
-  // 🔔 সর্বজনীন এলার্ট হ্যান্ডলার (Web & Mobile Compatible)
+  // 🔔 অটো-ডিসমিসাল টোস্ট মেসেজ স্টেট
+  const [toast, setToast] = useState({ visible: false, message: '', type: 'success' });
+
+  // ⏱️ ২ সেকেন্ড পপ-আপ দেখিয়ে অটো-নেভিগেট করার ফাংশন (No OK Button Needed)
+  const showAutoToast = (message, callback, duration = 2000) => {
+    setToast({ visible: true, message, type: 'success' });
+
+    setTimeout(() => {
+      setToast({ visible: false, message: '', type: 'success' });
+      if (callback) callback(); // ২ সেকেন্ড পর রিডাইরেক্ট করবে
+    }, duration);
+  };
+
+  // 🔔 সর্বজনীন এলার্ট হ্যান্ডলার (ইনপুট ভ্যালিডেশন এররের জন্য)
   const showAlert = (title, message) => {
     if (Platform.OS === 'web') {
       alert(`${title ? title + ': ' : ''}${message}`);
@@ -37,7 +51,7 @@ export default function VerifyOtpScreen() {
     return () => clearInterval(intervalId);
   }, [timeLeft]);
 
-  // ⏱️ সময় ফরম্যাট করার ফাংশন (যেমন: 04:59)
+  // ⏱️ সময় ফরম্যাট করার ফাংশন (যেমন: 04:59)
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
@@ -46,21 +60,22 @@ export default function VerifyOtpScreen() {
 
   // 🚀 ওটিপি ভেরিফাই ও অ্যাকাউন্ট তৈরি করার ফাংশন
   const handleVerifyOtp = async () => {
+    const FIXED_OTP = "123456"; // টেস্ট ওটিপি কোড
     if (timeLeft === 0) {
-      showAlert('সময় শেষ', "ওটিপি কোডের ৫ মিনিটের মেয়াদ শেষ হয়ে গেছে! অনুগ্রহ করে 'Resend OTP' বাটনে ক্লিক করুন।");
+      showAlert('সময় শেষ', "ওটিপি কোডের ৫ মিনিটের মেয়াদ শেষ হয়ে গেছে! অনুগ্রহ করে 'Resend OTP' বাটনে ক্লিক করুন।");
       return;
     }
 
-    if (!otp || otp.length < 6) {
-      showAlert('ভুল কোড', "দয়া করে ৬ ডিজিটের সঠিক ওটিপি কোডটি লিখুন।");
+    if (otp.trim() !== FIXED_OTP) {
+      showAlert('ভুল কোড', "সঠিক ওটিপি কোডটি লিখুন। (টেস্ট কোড: 123456)");
       return;
     }
 
     try {
       setIsLoading(true);
 
-      // 🎯 ফিক্সড: /api/send-otp এর বদলে /api/signup রুটে হিট করবে
-      const response = await fetch(`https://suchona.onrender.com/api/signup`, {
+      // 🎯 ডায়নামিক API_BASE_URL দিয়ে সাইন-আপ কল
+      const response = await fetch(`${API_BASE_URL}/api/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
@@ -75,25 +90,26 @@ export default function VerifyOtpScreen() {
       const data = await response.json();
 
       if (response.ok) {
-        showAlert('সফল হয়েছে', 'অভিনন্দন! আপনার অ্যাকাউন্টটি সফলভাবে তৈরি হয়েছে।');
-        router.replace('/'); 
+        // 🟢 ২ সেকেন্ড নোটিফিকেশন দেখিয়ে অটো-নেভিগেট হবে
+        showAutoToast('অভিনন্দন! আপনার অ্যাকাউন্টটি সফলভাবে তৈরি হয়েছে।', () => {
+          router.replace('/'); 
+        });
       } else {
-        showAlert('ভেরিফিকেশন ব্যর্থ', data.message || 'ভেরিফিকেশন করতে সমস্যা হয়েছে।');
+        showAlert('ভেরিফিকেশন ব্যর্থ', data.message || 'ভেরিফিকেশন করতে সমস্যা হয়েছে।');
       }
     } catch (error) {
       console.error(error);
-      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
+      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
     } finally {
       setIsLoading(false);
     }
   };
 
-  // 🔄 ওটিপি পুনরায় পাঠানোর ফাংশন (Resend OTP)
+  // 🔄 ওটিপি পুনরায় পাঠানোর ফাংশন (Resend OTP)
   const handleResendOtp = async () => {
     try {
       setIsResending(true);
 
-      // 🎯 ফিক্সড: ব্যাকএন্ড 'emailOrMobile' কী (key) এক্সপেক্ট করে
       const response = await fetch(`${API_BASE_URL}/api/send-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -103,15 +119,15 @@ export default function VerifyOtpScreen() {
       const data = await response.json();
 
       if (response.ok) {
-        showAlert('সফল হয়েছে', 'নতুন ওটিপি কোডটি আপনার ইমেইলে পাঠানো হয়েছে!');
-        setTimeLeft(300); // 🔄 টাইমার আবার ৫ মিনিটে রিসেট হবে
-        setOtp('');
+        showAutoToast('নতুন ওটিপি কোড পাঠানো হয়েছে (কোড: 123456)');
+        setTimeLeft(300); // 🔄 টাইমার ৫ মিনিটে রিসেট
+        setOtp('123456');
       } else {
-        showAlert('এরর', data.message || 'ওটিপি পাঠাতে ব্যর্থ হয়েছে।');
+        showAlert('এরর', data.message || 'ওটিপি পাঠাতে ব্যর্থ হয়েছে।');
       }
     } catch (error) {
       console.error(error);
-      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
+      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
     } finally {
       setIsResending(false);
     }
@@ -119,10 +135,17 @@ export default function VerifyOtpScreen() {
 
   return (
     <View style={styles.container}>
+      {/* 🟢 ভাসমান অটো-ক্লোজিং টোস্ট মেসেজ UI */}
+      {toast.visible && (
+        <View style={styles.toastContainer}>
+          <Text style={styles.toastText}>{toast.message}</Text>
+        </View>
+      )}
+
       <View style={styles.formWrapper}>
         <Text style={styles.title}>Enter Security Code</Text>
         <Text style={styles.subtitle}>
-          আপনার {emailOrMobile} ঠিকানায় একটি ৬ ডিজিটের কোড পাঠানো হয়েছে। অ্যাকাউন্ট কনফার্ম করতে কোডটি নিচে বসান।
+          আপনার {emailOrMobile} ঠিকানায় একটি ৬ ডিজিটের কোড পাঠানো হয়েছে। অ্যাকাউন্ট কনফার্ম করতে কোডটি নিচে বসান।
         </Text>
 
         <TextInput
@@ -136,7 +159,7 @@ export default function VerifyOtpScreen() {
           editable={timeLeft > 0 && !isLoading}
         />
 
-        {/* 🕒 ডিজিটাল ওয়াচ / টাইমার ডিসপ্লে */}
+        {/* 🕒 টাইমার ডিসপ্লে */}
         <View style={styles.timerWrapper}>
           <Text style={[styles.timerText, timeLeft === 0 && styles.timerExpiredText]}>
             {timeLeft > 0 ? `Code expires in: ${formatTime(timeLeft)}` : 'Code has expired!'}
@@ -154,7 +177,7 @@ export default function VerifyOtpScreen() {
           </Text>
         </TouchableOpacity>
         
-        {/* 🔄 ওটিপি পুনরায় পাঠানোর অপশন */}
+        {/* 🔄 ওটিপি পুনরায় পাঠানোর অপশন */}
         <View style={styles.resendWrapper}>
           <Text style={styles.resendLabel}>Didn't get the code? </Text>
           <TouchableOpacity 
@@ -200,5 +223,25 @@ const styles = StyleSheet.create({
   disabledResendLink: { color: '#8d949e', opacity: 0.6 },
   
   cancelLink: { marginTop: 15, alignSelf: 'center' },
-  cancelLinkText: { color: '#606770', fontSize: 14 }
+  cancelLinkText: { color: '#606770', fontSize: 14 },
+
+  // 🟢 কাস্টম ভাসমান পপ-আপের স্টাইল
+  toastContainer: {
+    position: 'absolute',
+    top: 40,
+    backgroundColor: '#28a745',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    zIndex: 9999,
+    elevation: 5,
+    maxWidth: '90%',
+    alignSelf: 'center'
+  },
+  toastText: {
+    color: '#fff',
+    fontSize: 14,
+    textAlign: 'center',
+    fontWeight: '600'
+  }
 });

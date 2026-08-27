@@ -23,8 +23,21 @@ export default function SignUpScreen() {
 
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  
+  // 🔔 অটো-ডিসমিসাল টোস্ট মেসেজ স্টেট
+  const [toast, setToast] = useState({ visible: false, message: '', type: 'success' });
 
-  // 🔔 সর্বজনীন এলার্ট হ্যান্ডলার (Web & Mobile Compatible)
+  // ⏱️ ২ সেকেন্ড পপ-আপ দেখিয়ে অটো-নেভিগেট করার ফাংশন (No OK Button Needed)
+  const showAutoToast = (message, callback, duration = 2000) => {
+    setToast({ visible: true, message, type: 'success' });
+
+    setTimeout(() => {
+      setToast({ visible: false, message: '', type: 'success' });
+      if (callback) callback(); // ২ সেকেন্ড পর রিডাইরেক্ট বা পরবর্তী ধাপে যাবে
+    }, duration);
+  };
+
+  // 🔔 সর্বজনীন এলার্ট হ্যান্ডলার (ইনপুট ভুল থাকলে দেখানোর জন্য)
   const showAlert = (title, message) => {
     if (Platform.OS === 'web') {
       alert(`${title ? title + ': ' : ''}${message}`);
@@ -35,47 +48,47 @@ export default function SignUpScreen() {
 
   const handleSignUp = async () => {
     if (!firstName.trim()) {
-      showAlert('ভুল ইনপুট', 'দয়া করে আপনার First name লিখুন। এটি বাদ দেওয়া যাবে না।');
+      showAlert('ভুল ইনপুট', 'দয়া করে আপনার First name লিখুন। এটি বাদ দেওয়া যাবে না।');
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-      showAlert('ভুল ইনপুট', 'দয়া করে একটি সঠিক ইমেইল আইডি লিখুন।');
+      showAlert('ভুল ইনপুট', 'দয়া করে একটি সঠিক ইমেইল আইডি লিখুন।');
       return;
     }
 
     if (password.length < 8) {
-      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডটি অবশ্যই সর্বনিম্ন ৮ অক্ষরের হতে হবে।');
+      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডটি অবশ্যই সর্বনিম্ন ৮ অক্ষরের হতে হবে।');
       return;
     }
 
     const hasNumber = /\d/.test(password);
     if (!hasNumber) {
-      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডে অবশ্যই সংখ্যা থাকতে হবে!');
+      showAlert('দুর্বল পাসওয়ার্ড', 'পাসওয়ার্ডে অবশ্যই সংখ্যা থাকতে হবে!');
       return;
     }
 
     if (password !== confirmPassword) {
-      showAlert('পাসওয়ার্ড অমিল', 'পাসওয়ার্ড মিল নেই! দুটি ঘরেই একই পাসওয়ার্ড লিখুন।');
+      showAlert('পাসওয়ার্ড অমিল', 'পাসওয়ার্ড মিল নেই! দুটি ঘরেই একই পাসওয়ার্ড লিখুন।');
       return;
     }
 
     if (!dobDay || !dobMonth || !dobYear) {
-      showAlert('ভুল ইনপুট', 'দয়া করে আপনার জন্ম তারিখ, মাস ও বছর সম্পূর্ণ পূরণ করুন।');
+      showAlert('ভুল ইনপুট', 'দয়া করে আপনার জন্ম তারিখ, মাস ও বছর সম্পূর্ণ পূরণ করুন।');
       return;
     }
 
     if (!gender) {
-      showAlert('ভুল ইনপুট', 'দয়া করে আপনার লিঙ্গ (Gender) নির্বাচন করুন।');
+      showAlert('ভুল ইনপুট', 'দয়া করে আপনার লিঙ্গ (Gender) নির্বাচন করুন।');
       return;
     }
 
     try {
       setIsLoading(true);
 
-      // 🎯 ওটিপি কোড পাঠানোর রিকুয়েস্ট
-      const response = await fetch(`https://suchona.onrender.com/api/send-otp`, {
+      // 🎯 ওটিপি কোড পাঠানোর রিকুয়েস্ট
+      const response = await fetch(`${API_BASE_URL}/api/send-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emailOrMobile: email.trim() }),
@@ -84,25 +97,26 @@ export default function SignUpScreen() {
       const data = await response.json();
 
       if (response.ok) {
-        showAlert('সফল হয়েছে', 'ওটিপি কোডটি আপনার ইমেইলে পাঠানো হয়েছে!');
-        
-        router.push({
-          pathname: '/verify-otp',
-          params: { 
-            firstName: firstName.trim(), 
-            surname: surname.trim(), 
-            emailOrMobile: email.trim(), 
-            password,
-            dob: `${dobDay}-${dobMonth}-${dobYear}`, 
-            gender 
-          }
+        // 🟢 ২ সেকেন্ড নোটিফিকেশন দেখিয়ে অটো-নেভিগেট হবে
+        showAutoToast('ওটিপি কোডটি আপনার ইমেইলে পাঠানো হয়েছে!', () => {
+          router.push({
+            pathname: '/verify-otp',
+            params: { 
+              firstName: firstName.trim(), 
+              surname: surname.trim(), 
+              emailOrMobile: email.trim(), 
+              password,
+              dob: `${dobDay}-${dobMonth}-${dobYear}`, 
+              gender 
+            }
+          });
         });
       } else {
-        showAlert('এরর', data.message || 'ওটিপি পাঠাতে ব্যর্থ হয়েছে।');
+        showAlert('এরর', data.message || 'ওটিপি পাঠাতে ব্যর্থ হয়েছে।');
       }
     } catch (error) {
       console.error(error);
-      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
+      showAlert('নেটওয়ার্ক এরর', 'সার্ভারে যোগাযোগ করা যাচ্ছে না।');
     } finally {
       setIsLoading(false);
     }
@@ -110,6 +124,13 @@ export default function SignUpScreen() {
 
   return (
     <View style={styles.container}>
+      {/* 🟢 ভাসমান অটো-ক্লোজিং টোস্ট মেসেজ UI */}
+      {toast.visible && (
+        <View style={styles.toastContainer}>
+          <Text style={styles.toastText}>{toast.message}</Text>
+        </View>
+      )}
+
       <View style={styles.formWrapper}>
         <Text style={styles.title}>Sign Up</Text>
         <Text style={styles.subtitle}>It's quick and easy.</Text>
@@ -145,7 +166,7 @@ export default function SignUpScreen() {
             autoCapitalize="none"
           />
           
-          {/* 🔑 নতুন পাসওয়ার্ড ঘর */}
+          {/* 🔑 নতুন পাসওয়ার্ড ঘর */}
           <View style={styles.passwordWrapper}>
             <TextInput 
               style={styles.passwordInput} 
@@ -160,7 +181,7 @@ export default function SignUpScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* 🔑 কনফার্ম পাসওয়ার্ড ঘর */}
+          {/* 🔑 কনফার্ম পাসওয়ার্ড ঘর */}
           <View style={styles.passwordWrapper}>
             <TextInput 
               style={styles.passwordInput} 
@@ -272,5 +293,25 @@ const styles = StyleSheet.create({
   disabledButton: { backgroundColor: '#80d280' },
   signUpButtonText: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
   loginLink: { marginTop: 15, alignSelf: 'center' },
-  loginLinkText: { color: '#1877f2', fontSize: 15 }
+  loginLinkText: { color: '#1877f2', fontSize: 15 },
+
+  // 🟢 কাস্টম ভাসমান পপ-আপের স্টাইল
+  toastContainer: {
+    position: 'absolute',
+    top: 40,
+    backgroundColor: '#28a745',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    zIndex: 9999,
+    elevation: 5,
+    maxWidth: '90%',
+    alignSelf: 'center'
+  },
+  toastText: {
+    color: '#fff',
+    fontSize: 14,
+    textAlign: 'center',
+    fontWeight: '600'
+  }
 });
