@@ -1,0 +1,339 @@
+/* =========================================================
+   ১. গ্লোবাল রিসেট এবং ফন্ট সেটআপ
+   ========================================================= */
+* {
+    margin: 0;                   /* পেজের আশেপাশের ডিফল্ট মার্জিন দূর করার জন্য */
+    padding: 0;                  /* ডিফল্ট প্যাডিং দূর করার জন্য */
+    box-sizing: border-box;      /* লেআউটের প্যাডিং ও বর্ডার সাইজিং সঠিকভাবে হিসাব করার জন্য */
+    font-family: Arial, Helvetica, sans-serif; /* ওয়েবসাইটের মূল ফন্ট */
+}
+
+/* =========================================================
+   ২. পুরো পেজের মূল ব্যাকগ্রাউন্ড ও লেআউট
+   ========================================================= */
+body {
+    display: flex;               /* পুরো পেজকে ফ্লেক্সবক্সে রূপান্তর */
+    flex-direction: column;      /* উপাদানগুলোকে উপর-নিচে রাখার জন্য */
+    min-height: 100vh;           /* স্ক্রিনের পুরো উচ্চতা নিশ্চিত করার জন্য */
+    background-color: #939393;    /* মূল ব্যাকগ্রাউন্ড রঙ */
+    margin: 0;
+    padding-top: 90px;           /* হেডারের কারণে কন্টেন্ট যেন ঢেকে না যায় */
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* =========================================================
+   ৩. হেডার সেকশন স্টাইলিং
+   ========================================================= */
+header {
+    position: fixed;             /* হেডার স্ক্রিনে ফিক্সড থাকবে */
+    top: 0;
+    left: 0;
+    background-color: #939393;   /* হেডারের ব্যাকগ্রাউন্ড কালার */
+    color: black;                /* টেক্সট কালার */
+    padding: 0 20px;             /* ডানে-বামে খালি জায়গা */
+    width: 100%;                 /* পুরো স্ক্রিন জুড়ে প্রস্থ */
+    height: 10vh;                /* হেডারের উচ্চতা */
+    display: flex;
+    z-index: 1000;               /* অন্যান্য কনটেন্টের উপরে রাখার জন্য */
+    box-sizing: border-box;
+    justify-content: space-between; /* লোগো ও ড্রপডাউন দুই প্রান্তে রাখার জন্য */
+    align-items: center;
+}
+
+/* লোগোর গোলাকার গোল বক্স */
+.logo-container {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;          /* সম্পূর্ণ গোল করার জন্য */
+    overflow: hidden;            /* লোগো যেন বক্সের বাইরে না যায় */
+    border: 2px solid white;
+    margin: 2px;
+    padding: 2px;
+}
+
+.logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;           /* লোগোর রেশিও ঠিক রাখার জন্য */
+}
+
+/* ভাষা সিলেক্ট ড্রপডাউন */
+.lang-container {
+    display: flex;
+    align-items: center;
+}
+
+.lang-dropdown {
+    background-color: #1a2634;
+    color: white;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* =========================================================
+   ৪. মাঝখানের মূল কন্টেইনার (লেফট ও রাইট)
+   ========================================================= */
+.main-container {
+    padding: 20px;
+    display: flex;               /* বাম ও ডান পাশ পাশাপাশি রাখার জন্য */
+    flex: 1;                     /* খালি জায়গা পূরণ করা */
+    height: 85vh;
+    flex-wrap: wrap;             /* ছোট স্ক্রিনে রেসপন্সিভ রাখার জন্য */
+    gap: 20px;
+    justify-content: center;
+}
+
+/* =========================================================
+   ৫. বাম পাশের অংশ (লগইন ফর্ম কন্টেইনার)
+   ========================================================= */
+.left-content {
+    flex: 2;                     /* স্ক্রিনের ২ ভাগ জায়গা নেবে */
+    background-color: #939393;
+    padding: 20px;
+    display: flex;
+    justify-content: center;     /* ফর্মকে হরাইজন্টালি সেন্টারে আনা */
+    align-items: center;         /* ফর্মকে ভার্টিক্যালি সেন্টারে আনা */
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   ৬. ডান পাশের অংশ (মিডিয়া সেকশন)
+   ========================================================= */
+.right-content {
+    flex: 3;                     /* স্ক্রিনের ৩ ভাগ জায়গা নেবে */
+    background-color: #939393;
+    padding: 25px;
+    color: white;
+}
+
+/* =========================================================
+   ৭. লগইন ফর্মের ভেতরের ডিজাইন
+   ========================================================= */
+.login-form {
+    background-color: #6b6a6a;   /* ফর্মের ডার্ক ব্যাকগ্রাউন্ড */
+    color: white;
+    padding: 25px;
+    border-radius: 12px;         /* কোণা গোল করা */
+    width: 100%;
+    max-width: 100vh;
+    position: relative;
+    text-align: center;
+    height: 75vh;
+}
+
+h1 {
+    text-align: center;
+    color: rgb(12, -5, 8);
+    margin: revert-layer;
+}
+
+p {
+    text-align: justify;
+    margin-bottom: -10px;
+    font-size: 12px;
+}
+
+/* ইনপুট গ্রুপ (ইমেইল ফিল্ড) */
+.input-group {
+    margin: 15px 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.input-group input[type="email"] {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* পাসওয়ার্ড ইনপুট এবং চোখের আইকন */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding: 10px 40px 10px 15px; /* আইকনের জন্য ডানে স্পেস রাখা */
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+}
+
+.password-wrapper i {
+    position: absolute;          /* আইকনকে ইনপুট বক্সের ভেতরে রাখা */
+    right: 15px;
+    cursor: pointer;
+    color: #3cd712;              /* সবুজ আইকন */
+    font-size: 18px;
+}
+
+.password-wrapper i:hover {
+    color: #0a0000;              /* হোভার করলে কালো রঙ */
+}
+
+/* রিমেম্বার মি চেকবক্স স্টাইলিং */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.remember-me {
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+    margin-top: -10px;
+    font-size: 14px;
+}
+
+/* ফরগট পাসওয়ার্ড লিঙ্ক */
+.forgot-password {
+    color: #3cd712;
+    font-size: 16px;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* লগইন বাটন */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #0056b3;
+}
+
+/* ক্রিয়েট নিউ অ্যাকাউন্ট (সাইনআপ) বাটন */
+.Singup {
+    width: 70%;
+    padding: 12px;
+    background-color: #0056b3;
+    display: block;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+    margin: 15px auto;
+}
+
+.Singup:hover {
+    background-color: #333;
+}
+
+/* =========================================================
+   ৮. ডান পাশের মিডিয়া ও ভিডিও কন্টেন্ট স্টাইলিং
+   ========================================================= */
+.media-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ইমেজ বক্স লেআউট (দুইটি ছবি পাশাপাশি) */
+.media-image {
+    display: flex;
+    flex-direction: row;
+    height: 40vh;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+.media-box {
+    border-radius: 25px;
+    overflow: hidden;
+    padding: 15px;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
+}
+
+.image-box-1 {
+    width: 45%;
+    border-style: solid;
+    padding: 5px;
+    margin: 15px;
+    text-align: center;
+    border-left: dotted;
+    border-right: dotted;
+    align-content: center;
+}
+
+.image-box-2 {
+    width: 45%;
+    border-style: solid;
+    padding: 5px;
+    margin: 15px;
+    border-left: dotted;
+    border-right: dotted;
+}
+
+.media-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;            /* ছবি যেন বিকৃত না হয়ে সুন্দরভাবে ফিট হয় */
+    display: block;
+}
+
+/* ভিডিও প্লেয়ার স্টাইলিং */
+.video-box {
+    width: 92%;
+    height: 40vh;
+    overflow: hidden;
+    border-radius: 25px;
+    background-color: #0a0000;
+}
+
+.video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 25px;
+    background: black;
+}
+
+/* =========================================================
+   ৯. ফুটার সেকশন
+   ========================================================= */
+footer {
+    background-color: aquamarine;
+    color: black;
+    padding: 15px;
+    text-align: center;
+    width: 100%;
+    height: 5vh;
+}

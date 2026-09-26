@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchona.signup.com</title>
+    
+    <!-- এক্সটার্নাল CSS ফাইল কানেক্ট -->
+    <link rel="stylesheet" href="signupPage.css">
+    <!-- Font Awesome (চোখের আইকন কাজ করার জন্য সিডিএন যুক্ত করা প্রয়োজন) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- এক্সটার্নাল JS ফাইল কানেক্ট -->
+    <script src="signupPage.js" defer></script>
+    <script src="signupPage-Show-Hide_Password.js" defer> </script>
+</head>
+<body>
+
+    <div class="main-container">
+        <h2>Sign Up</h2>
+        <p>It's very easy process Sign Up.</p>
+        
+        <form>
+            <!-- ১. নাম সেকশন (পাশাপাশি রাখার জন্য) -->
+            <div class="name">
+                <div class="firstName">
+                    <input type="text" id="firstName" placeholder="First Name" required>
+                </div>
+                <div class="lastName">
+                    <input type="text" id="lastName" placeholder="Last Name (Optional)">
+                </div>
+            </div>
+
+            <!-- ২. ইমেইল সেকশন -->
+            <div class="email">
+                <!-- ইমেলের জন্য type="email" ব্যবহার করা ভালো -->
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+
+            <!-- ৩. পাসওয়ার্ড সেকশন -->
+            <div class="password">
+                <div class="newpassword">
+                    <!-- পাসওয়ার্ড লুকানোর জন্য type="password" হবে -->
+                    <input type="password" id="password" placeholder="Password" required>
+                     <i class="fa-solid fa-eye" id="togglePassword"></i>
+                </div>
+                <div class="confirmpassword">
+                    <input type="password" id="confirmpassword" placeholder="Confirm Password" required>
+                     <i class="fa-solid fa-eye" id="toggleConfirmPassword"></i>
+                </div>
+            </div>
+
+            <!-- ৪. জন্মতারিখ (সহজ করার জন্য একটিই Date Picker ব্যবহার করা হয়েছে) -->
+            <div class="dob-section">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <!-- ৫. জেন্ডার সেকশন (রেডিও বাটন ব্যবহার করা হয়েছে যাতে একটিই সিলেক্ট করা যায়) -->
+            <div class="gender-section">
+                <label>Gender</label>
+                <div class="gender-options">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female" required> Female</label>
+                    <label><input type="radio" name="gender" value="custom" required> Custom</label>
+                </div>
+            </div>
+
+            <!-- ৬. সাইন আপ বাটন -->
+            <div class="signup-container">
+                <button type="submit" id="signup-btn">Sign Up</button>
+            </div>
+            
+        </form>
+        <a href="index.html"><h3>Already have an account?</h3></a>
+    </div>
+
+</body>
+</html>

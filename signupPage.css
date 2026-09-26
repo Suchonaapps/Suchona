@@ -1,0 +1,187 @@
+/* ১. গ্লোবাল ব্যাকগ্রাউন্ড ও পেজ সেন্টারকরণ */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    justify-content: center; /* হরাইজন্টালি সেন্টারে আনবে */
+    align-items: center;     /* ভার্টিক্যালি সেন্টারে আনবে */
+    min-height: 100vh;       /* পুরো স্ক্রিন জুড়িয়া জায়গা নিবে */
+}
+
+/* ২. মূল কার্ড বা বক্সের স্টাইল */
+.main-container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* হালকা সুন্দর ছায়া */
+    width: 450px;
+    box-sizing: border-box;
+}
+
+.main-container h2 {
+    margin-bottom: 5px;
+    color: #1c1e21;
+    font-size: 32px;
+    text-align: center;
+}
+
+.main-container p {
+    color: #606770;
+    margin-bottom: 20px;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ৩. সব ধরণের ইনপুট ফিল্ডের সাধারণ স্টাইল */
+.main-container input[type="text"],
+.main-container input[type="email"],
+.main-container input[type="password"],
+.main-container input[type="date"] {
+    width: 100%;
+    padding: 12px 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccd0d5;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background-color: #f5f6f7;
+}
+
+/* ইনপুটে ক্লিক করলে ফোকাস স্টাইল */
+.main-container input:focus {
+    border-color: #1877f2;
+    outline: none;
+    background-color: #ffffff;
+}
+
+/* ৪. নাম ও পাসওয়ার্ডের জোড়া ফিল্ড পাশাপাশি আনার জন্য */
+.name, .password {
+    display: flex;
+    gap: 10px; /* দুটি ইনপুটের মাঝের ফাঁকা জায়গা */
+}
+
+.firstName, .lastName, 
+.newpassword, .confirmpassword {
+    flex: 1; /* দুটি ফিল্ডই সমান ৫০% জায়গা নিবে */
+}
+
+/* ৫. জন্মতারিখ ও জেন্ডার লেবেল স্টাইল */
+.dob-section, .gender-section {
+    margin-bottom: 5px;
+}
+
+.dob-section label, .gender-section label {
+    display: block;
+    font-size: 13px;
+    color: #606770;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* রেডিও বাটনগুলো পাশাপাশি সাজানো */
+.gender-options {
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+.gender-options label {
+    border: 1px solid #ccd0d5;
+    padding: 8px 15px;
+    border-radius: 6px;
+    width: 30%;
+    text-align: center;
+    cursor: pointer;
+    background-color: #f5f6f7;
+    font-weight: normal;
+    margin: 2px;
+}
+
+/* ৬. বাটন সেন্টারে রাখা ও স্টাইল করা */
+.signup-container {
+    display: flex;
+    justify-content: center; /* বাটনকে সেন্টারে আনবে */
+    margin-top: 15px;
+}
+
+#signup-btn {
+    background-color: rgb(24, 190, 2);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    height: 40px;
+    width: 150px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#signup-btn:hover {
+    background-color: #ff1493; /* মাউস নিলে আরও উজ্জ্বল গোলাপি হবে */
+}
+.main-container h3 {
+    font-size: 15px;
+    color: #9372eb;
+    text-align: center;
+    cursor: pointer;
+}
+.main-container h3:hover {
+    color: rgb(55, 201, 11);
+}
+
+/* ১. মূল পাসওয়ার্ড কন্টেইনার */
+.password {
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* দুটি ইনপুটের মাঝে জায়গা তৈরি করবে */
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* ২. ইনপুট ও আইকনের জন্য প্যারেন্ট বক্স */
+.newpassword, 
+.confirmpassword {
+    position: relative; /* আইকনটিকে ইনপুটের ভেতরে পজিশন করার জন্য */
+    width: 100%;
+}
+
+/* ৩. পাসওয়ার্ড ইনপুট বক্সের স্টাইল */
+.newpassword input, 
+.confirmpassword input {
+    width: 100%;
+    padding: 12px 40px 12px 15px; /* ডানপাশে ৪০ পিক্সেল প্যাডিং দেওয়া হয়েছে যেন লেখার নিচে আইকন চাপা না পড়ে */
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+/* ইনপুট বক্সে ফোকাস করলে বর্ডার কালার পরিবর্তন */
+.newpassword input:focus, 
+.confirmpassword input:focus {
+    border-color: #1877f2;
+}
+
+/* ৪. চোখের আইকনের স্টাইল ও পজিশনিং */
+.newpassword i, 
+.confirmpassword i {
+    position: absolute;
+    right: 15px; /* ডানপাশ থেকে দূরত্ব */
+    top: 50%;
+    transform: translateY(-50%); /* আইকনটি একদম মাঝে (Center) এলাইন করবে */
+    color: #777;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+/* আইকনের ওপর মাউস নিলে কালার গাঢ় হবে */
+.newpassword i:hover, 
+.confirmpassword i:hover {
+    color: #1877f2;
+}
+

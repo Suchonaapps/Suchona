@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchona - Feed</title>
+
+    <!-- CSS ফাইল সংযোগ -->
+    <link rel="stylesheet" href="feedPage.css">
+
+    <!-- Font Awesome (আইকনের জন্য CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- JavaScript ফাইল সংযোগ (defer দিয়ে লোড বাড়ানো হয়েছে) -->
+    <script src="feedPage.js" defer></script>
+    <script src="logo-Image.js" defer></script>
+ 
+    
+</head>
+<body>
+
+    <!-- =========================================================
+         ১. টপ ন্যাভবার / হেডার সেকশন
+         ========================================================= -->
+    <header class="navbar">
+        <!-- বাম দিক: লোগো এবং সার্চ বক্স -->
+        <div class="nav-left">
+            <!-- লোগো (জাভাস্ক্রিপ্টের মাধ্যমে ডাইনামিকভাবে লোগো/টেক্সট বসবে) -->
+            <h1 class="logo" id="siteLogo">Suchona</h1>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search Suchona...">
+            </div>
+        </div>
+
+        <!-- মাঝখানের নেভিগেশন আইকনসমূহ -->
+        <div class="nav-middle">
+            <!-- হোম ফিড -->
+            <a href="#" class="nav-item active" title="Home"><i class="fa-solid fa-house"></i></a>
+            
+            <!-- ফ্রেন্ডস / নেটওয়ার্ক -->
+            <a href="#" class="nav-item" title="Friends"><i class="fa-solid fa-user-group"></i></a>
+            
+            <!-- শর্ট ভিডিও (টিকটক/রিলস প্ল্যাটফর্ম) -->
+            <a href="#" class="nav-item" title="Short Videos"><i class="fa-solid fa-clapperboard"></i></a>
+            
+            <!-- লং ভিডিও (ইউটিউব স্টাইল প্ল্যাটফর্ম) -->
+            <a href="#" class="nav-item" title="Long Videos"><i class="fa-solid fa-tv"></i></a>
+            
+            <!-- জবস মিডিয়া (বিডিজবস স্টাইল প্ল্যাটফর্ম) -->
+            <a href="#" class="nav-item" title="Jobs Media"><i class="fa-solid fa-briefcase"></i></a>
+        </div>
+
+        <!-- ডান দিক: নোটিফিকেশন, মেসেজ এবং প্রোফাইল -->
+        <div class="nav-right">
+            <button class="icon-btn" title="Notifications"><i class="fa-solid fa-bell"></i></button>
+            <button class="icon-btn" title="Messages"><i class="fa-solid fa-message"></i></button>
+            
+            <!-- প্রোফাইল পিকচার (JS দ্বারা অটোমেটিক আপডেট হবে) -->
+            <div class="user-profile">
+                <img src="" alt="Profile" class="user-profile-pic dynamic-user-pic">
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         ২. মূল ৩-কলামের কন্টেইনার (লেআউট)
+         ========================================================= -->
+    <div class="feed-container">
+
+        <!-- -----------------------------------------------------
+             বাম পাশের সাইডবার (মেসেজ, সেটিংস ও সাইন আউট)
+             ----------------------------------------------------- -->
+        <aside class="left-sidebar">
+            <!-- ইউজার প্রোফাইল শর্টকাট (JS এর সাহায্যে নাম ও ছবি বসবে) -->
+            <div class="menu-item profile-shortcut">
+                <img src="" alt="User" class="user-profile-pic dynamic-user-pic">
+                <span class="user-name dynamic-user-name">User Name</span>
+            </div>
+            
+            <a href="#" class="menu-item"><i class="fa-solid fa-user-group"></i> Friends</a>
+            <a href="#" class="menu-item"><i class="fa-solid fa-bookmark"></i> Saved</a>
+            
+            <!-- সেটিংস এবং অপশন -->
+            <div class="settings-group">
+                <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+                
+                <!-- সাইন আউট / লগ আউট অপশন -->
+                <a href="homePage.html" class="menu-item logout-btn" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Log Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- -----------------------------------------------------
+             মাঝখানের কন্টেন্ট (প্রোফাইল কার্ড ও মূল ফিড)
+             ----------------------------------------------------- -->
+        <main class="main-feed">
+            
+            <!-- প্রোফাইল হেড কার্ড (কভার ফটো ও প্রোফাইল ফটো) -->
+            <div class="Profilecard">
+                <!-- কভার ফটো সেকশন -->
+                <div class="coverWrapper">
+                    <img src="" alt="Cover Image" class="cover" id="coverImage">
+                    <label for="coverUpload" class="cover-upload-btn">
+                        <i class="fa-solid fa-camera"></i> Click to add Cover Photo
+                    </label>
+                    <input type="file" id="coverUpload" accept="image/*" style="display: none;">
+                </div>
+                
+                <!-- প্রোফাইল ছবি সেকশন -->
+                <div class="Profile-Image">
+                    <img src="" alt="Profile Image" class="user-profile-pic dynamic-user-pic" id="profileImage">
+                    <label for="profileUpload" class="profile-upload-btn">+</label>
+                    <input type="file" id="profileUpload" accept="image/*" style="display: none;">
+                </div>
+                
+                <!-- ইউজার নাম ও ইনফরমেশন (JS থেকে অটোমেটিক বসবে) -->
+                <div class="profile-info">
+                    <h3 class="profilename dynamic-user-name" id="profile-name">Ruhul</h3>
+                    <p class="info" id="profile-info">Ruhul Amin</p>
+                </div>
+            </div>
+
+            <!-- নতুন পোস্ট তৈরির বক্স -->
+            <div class="create-post-card">
+                <div class="post-top">
+                    <img src="" alt="User" class="user-profile-pic dynamic-user-pic">
+                    <input type="text" id="createPostInput" placeholder="What's on your mind?">
+                </div>
+                <hr>
+                <div class="post-bottom">
+                    <button class="post-action-btn">
+                        <i class="fa-solid fa-image" style="color: #45bd62;"></i> Photo/video
+                    </button>
+                    <button class="post-action-btn">
+                        <i class="fa-solid fa-face-smile" style="color: #f7b928;"></i> Feeling/activity
+                    </button>
+                </div>
+            </div>
+
+            <!-- সিঙ্গেল পোস্ট কার্ড ডেমো -->
+            <div class="post-card">
+                <div class="post-header">
+                    <img src="" alt="Author" class="user-profile-pic dynamic-user-pic">
+                    <div class="post-info">
+                        <h4>Suchona Official</h4>
+                        <!-- ডাইনামিক টাইম গণনা (JS এর সাহায্যে) -->
+                        <span class="post-time" data-timestamp="1700000000000">2 hours ago</span>
+                    </div>
+                </div>
+                
+                <div class="post-content">
+                    <p>Welcome to Suchona Social Media Application! 🚀</p>
+                    <img src="" class="post-media" alt="Post Media" style="display: none;">
+                </div>
+
+                <!-- পোস্ট লাইক, কমেন্ট ও শেয়ার একশন বাটন -->
+                <div class="post-actions">
+                    <button class="like-btn"><i class="fa-regular fa-thumbs-up"></i> Like (<span class="like-count">0</span>)</button>
+                    <button class="comment-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+                    <button class="share-btn"><i class="fa-solid fa-share"></i> Share</button>
+                </div>
+
+                <!-- কমেন্ট সেকশন -->
+                <div class="comment-section" style="display: none;">
+                    <hr>
+                    <div class="comment-list">
+                        <!-- এখানে জাভাস্কিপ্ট দিয়ে কমেন্ট যুক্ত হবে -->
+                    </div>
+                    <form class="comment-form">
+                        <input type="text" placeholder="Write a comment..." required>
+                        <button type="submit">Post</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- -----------------------------------------------------
+             ডান পাশের সাইডবার (অনলাইন ফ্রেন্ডস)
+             ----------------------------------------------------- -->
+        <aside class="right-sidebar">
+            <h3>Online Friends</h3>
+            <div class="online-friend">
+                <div class="friend-img-wrapper">
+                    <img src="" alt="Friend" class="user-profile-pic dynamic-friend-pic">
+                    <span class="online-dot"></span>
+                </div>
+                <span>My Friend</span>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- =========================================================
+         ৩. শেয়ার মোডাল / পপআপ 
+         ========================================================= -->
+    <div id="shareModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span id="closeShareModal" class="close-btn">&times;</span>
+            <h3>Share this Post</h3>
+            <div class="share-options">
+                <button class="copy-link-btn" onclick="copyPostLink()"><i class="fa-solid fa-link"></i> Copy Link</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

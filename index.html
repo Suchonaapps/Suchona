@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>suchona.com</title>
+    
+    <!-- CSS ফাইল কানেক্ট -->
+    <link rel="stylesheet" href="homePage.css">
+    
+    <!-- Font Awesome (চোখের আইকন কাজ করার জন্য সিডিএন যুক্ত করা প্রয়োজন) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- JavaScript ফাইল কানেক্ট (স্লাইডার ফাইল বাদ দেওয়া হয়েছে) -->
+    <script src="homePage.js" defer></script>
+    <script src="show-hide-password.js" defer></script>
+    <script src="language-switcher.js" defer></script>
+    <script src="remember-me.js" defer></script>
+    <script src="homePage.js" defer></script>
+</head>
+
+<body> 
+
+    <!-- হেডার সেকশন: লোগো এবং ভাষা পরিবর্তনের ড্রপডাউন -->
+    <header>
+        <!-- লোগো কন্টেইনার -->
+        <div class="logo-container">
+            <img src="../Frontendforweb/Media/Image/logo.png" alt="Suchona Logo" class="logo-img">
+        </div>
+        
+        <!-- ভাষা নির্বাচন করার ড্রপডাউন -->
+        <div class="lang-container">
+            <select id="languageSelect" class="lang-dropdown">
+                <option value="bn">বাংলা</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- মূল কন্টেন্ট কন্টেইনার (লেফট ও রাইট সেকশন) -->
+    <div class="main-container">
+        
+        <!-- বাম পাশের অংশ: লগইন ফর্ম -->
+        <main class="left-content">
+            <form class="login-form">
+                <!-- শিরোনাম ও সাবটাইটেল -->
+                <h1 data-key="title">Suchona</h1>
+                <p data-key="subtitle">Log in your account</p>
+                
+                <!-- ইমেইল বা ইউজারনেম ইনপুট -->
+                <div class="input-group">
+                    <input type="email" id="email" data-key-placeholder="emailPlaceholder" placeholder="Email or UserName" required>
+                </div>
+                
+                <!-- পাসওয়ার্ড ইনপুট এবং আইকন -->
+                <div class="password-wrapper">
+                    <input type="password" id="password" data-key-placeholder="passwordPlaceholder" placeholder="Password" required>
+                    <i class="fa-solid fa-eye" id="togglePassword"></i>
+                </div>
+                
+                <!-- রিমেম্বার মি চেকবক্স -->
+                <div class="form-actions">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe"> 
+                        <span data-key="remember"> Remember this Password </span>
+                    </label>
+                </div>
+                
+                <!-- সাবমিট বাটন, ফরগট পাসওয়ার্ড এবং সাইনআপ লিঙ্ক -->
+                <button type="submit" class="login-btn" data-key="loginBtn">Log In</button>
+                <a href="forgotPasswordPage.html" class="forgot-password" data-key="forgotPassword">Forgot-Password</a>
+                <a href="signUpPage.html" class="Singup" data-key="createNewAccount">Create new account</a>
+            </form>
+        </main>
+
+        <!-- ডান পাশের অংশ: ছবি ও ভিডিও গ্যালারি -->
+        <aside class="right-content">
+            <div class="media-content">
+                
+                <!-- দুটি ছবি পাশাপাশি দেখানোর সেকশন (স্লাইডার ছাড়া) -->
+                <div class="media-image">
+                    <!-- প্রথম ছবি -->
+                    <div class="media-box image-box-1">
+                        <img src="../Frontendforweb/Media/Image/suchona_image_1.jpg" alt="First Image">
+                    </div>
+                    <!-- দ্বিতীয় ছবি -->
+                    <div class="media-box image-box-2">
+                        <img src="../Frontendforweb/Media/Image/suchona_image_2.jpg" alt="Second Image">
+                    </div>
+                </div>
+                
+                <!-- ভিডিও সেকশন -->
+                <div class="media-box video-box">
+                    <video id="mainVideo" controls>
+                        <source src="../Frontendforweb/Media/Video/Suchona.video.mp4" type="video/mp4">
+                        আপনার ব্রাউজারটি ভিডিও প্লে করতে সমর্থ নয়।
+                    </video>
+                </div>
+
+            </div>
+        </aside>
+    </div>
+
+    <!-- ফুটার সেকশন -->
+    <footer>
+        <h2 data-key="footerMsg">Welcome to visit Suchona.com</h2>
+    </footer>
+
+</body>
+</html>

@@ -1,1 +1,0 @@
-MONGO_URL = mongodb+srv://suchonaofficialmail_db_user:vNdPQP9mE9ufMNtN@suchona.t35ejpt.mongodb.net/?appName=suchona
